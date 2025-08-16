@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="quote-box">
+    <h2>Quote of the Day</h2>
+    <blockquote id="quote"></blockquote>
+    <span id="author">Author</span>
+    <div>
+      <button onclick="fetchQuote()">New Quote</button>
+      <button id="tweet-quote">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" width="20"> 
+        Tweet
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = "https://api.api-ninjas.com/v1/quotes";
+    const apiKey = "Sc7Fv1+hLuqjQwZpHqOnyQ==7IUicNTUuXNJdGIm";
+
+    async function fetchQuote() {
+      try {
+        const response = await fetch(apiUrl, {
+          headers: { "X-Api-Key": apiKey }
+        });
+        const data = await response.json();
+
+        const quote = data[0].quote;
+        const author = data[0].author;
+
+        document.getElementById("quote").innerText = quote;
+        document.getElementById("author").innerText = `${author}`;
+
+        document.getElementById("tweet-quote").onclick = () => {
+          const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(quote + " " + author)}`;
+          window.open(tweetUrl, "_blank");
+        };
+      } catch (error) {
+        console.error("Error fetching quote:", error);
+      }
+    }
+
+    fetchQuote();
+  </script>
+</body>
+</html>
